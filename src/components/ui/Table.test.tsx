@@ -58,6 +58,51 @@ describe('Table 结构', () => {
   })
 })
 
+describe('TableHead 对齐基类（显式覆盖 th 浏览器默认 center）', () => {
+  it('默认拼入 text-start：表头与左对齐单元格同列对齐，消除错位', () => {
+    renderTable()
+    expect(screen.getByRole('columnheader', { name: '状态' })).toHaveClass('text-start')
+  })
+
+  it('非对齐类（text-xs / w-20）不误触发让位守卫', () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="w-20 text-xs">复选</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>x</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+    expect(screen.getByRole('columnheader', { name: '复选' })).toHaveClass('text-start', 'w-20', 'text-xs')
+  })
+
+  it('消费方已传 text-right 时基类让位：元素上只有一条对齐类（cn 无 tw-merge，共存则胜者随 CSS 输出序漂移）', () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="text-right">操作</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell className="text-right">x</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+    const head = screen.getByRole('columnheader', { name: '操作' })
+    expect(head).toHaveClass('text-right')
+    expect(head.className).not.toMatch(/text-start/)
+  })
+})
+
 describe('Table 排序（未接受控时退化为纯文本）', () => {
   it('不传 sort/onSortChange：sortKey 表头无 button、无 aria-sort', () => {
     renderTable()

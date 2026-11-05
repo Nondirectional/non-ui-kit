@@ -27,7 +27,7 @@
 
 [Card](src/components/ui/Card.tsx): KPI 卡/面板套件（CardHeader / CardTitle / CardDescription / CardContent / CardFooter）；variant="highlight" 为 accent 左边框强调；基类无内距，简单 KPI 卡直接 className="p-4"
 [Tabs](src/components/ui/Tabs.tsx): Radix Tabs 薄封装（TabsList / TabsTrigger / TabsContent）：受控 value/onValueChange；分段控件形态（bg-sidebar 内凹容器，选中 accent 实心胶囊）；图表粒度切换（小时/天/周/月）
-[Table](src/components/ui/Table.tsx): 原生语义表格套件（TableHeader / TableBody / TableRow / TableHead / TableCell）；受控表头排序 sort/onSortChange——同列点击翻转、新列默认降序、initialDirection 可改升序起始；th 带 aria-sort 与 chevron 方向指示；数据重排由消费方完成
+[Table](src/components/ui/Table.tsx): 原生语义表格套件（TableHeader / TableBody / TableRow / TableHead / TableCell）；受控表头排序 sort/onSortChange——同列点击翻转、新列默认降序、initialDirection 可改升序起始；th 带 aria-sort 与 chevron 方向指示；数据重排由消费方完成；表头基类默认 text-start（覆盖 th 浏览器默认 center），消费方追加 text-right 等对齐类时基类自动让位
 [Badge](src/components/ui/Badge.tsx): 语义色胶囊徽标：variant neutral/accent/success/warning/danger（soft 底查表）；dot 前置状态圆点（bg-current 随字色）；模型名/状态标记
 [Switch](src/components/ui/Switch.tsx): Radix Switch 薄封装：受控 checked/onCheckedChange；36×20 轨道选中 accent 实心；设置项开关
 

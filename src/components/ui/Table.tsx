@@ -83,9 +83,19 @@ interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
 }
 
 /**
+ * 消费方 className 已含 text-align 工具类时，基类 text-start 让位的守卫。
+ * cn 无 tailwind-merge：同名 text-* 工具类共存时胜者由 v4 输出 CSS 顺序决定
+ * （text-start 排在 text-right 之后，直接叠加会反杀操作列右对齐），
+ * 元素上必须只落一条对齐类。
+ */
+const TEXT_ALIGN_RE = /(?:^|\s)text-(?:start|end|left|right|center|justify)(?=\s|$)/
+
+/**
  * 表头单元格：thead 底分割线由本元素承担（tbody 行线在 TableRow）。
- * 基类不设 text-align：浏览器默认左对齐，数值/操作列自行追加 text-right
- * （基类若带 text-left 会与追加的 text-right 同族冲突，胜者不可预测）。
+ * 基类默认 text-start：th 的浏览器 UA 默认是 text-align: center（td 是 start，
+ * Chrome/Firefox 实测；Tailwind preflight 不重置），不显式覆盖会导致表头居中、
+ * 单元格左对齐的错位。消费方追加 text-right 等对齐类时基类让位（TEXT_ALIGN_RE
+ * 守卫），保证元素上只有一条对齐类、胜者与 CSS 输出顺序无关。
  * 可排序时内部渲染 button：激活列 text-fg + 方向 chevron（升序 rotate-180），
  * 非激活列 chevron opacity-0 占位避免列宽跳动；th 上维护 aria-sort。
  */
@@ -111,7 +121,11 @@ export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(functi
     <th
       ref={ref}
       aria-sort={ariaSort}
-      className={cn('border-b border-border px-3 py-2 text-xs font-medium text-fg-muted', className)}
+      className={cn(
+        !TEXT_ALIGN_RE.test(className ?? '') && 'text-start',
+        'border-b border-border px-3 py-2 text-xs font-medium text-fg-muted',
+        className,
+      )}
       {...rest}
     >
       {sortable ? (
