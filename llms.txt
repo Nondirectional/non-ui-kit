@@ -40,6 +40,16 @@
 [PageHeader](src/components/ui/PageHeader.tsx): 页面头版式（左标题+说明 / 右动作槽两端对齐、窄屏换行）：每个业务页顶部统一骨架
 [FilterBar](src/components/ui/FilterBar.tsx): 查询条件条（<form> 容器 + 重置/查询按钮）：回车或点查询触发 onSearch、重置 type=button 不提交；文案默认中文可经 labels 覆盖
 
+### 通用交互与版式（0.4.0 起，自 wenjin 反哺）
+
+[IconButton](src/components/ui/IconButton.tsx): icon-only 按钮（Button 不承接的场景）：aria-label 必填、ghost/active/danger 三变体、sm/md 两尺寸、可选 tooltip 自动包 Tooltip、默认 type=button
+[NavItem](src/components/ui/NavItem.tsx): 导航行：active 态 accent soft + aria-current=page、图标槽、默认 type=button
+[Disclosure](src/components/ui/Disclosure.tsx): 原生 details/summary 折叠面板：summary + actions 槽、plain/card 变体、受控 open/onOpenChange 或 defaultOpen
+[ThemeToggle](src/components/ui/ThemeToggle.tsx): 主题三态切换按钮（浅色→深色→跟随系统循环），基于 useTheme + IconButton，labels 可覆盖
+[SplitPane](src/components/ui/SplitPane.tsx): 可拖拽左右分栏：pointer capture + ←/→/Home/End 键盘调整、ratio 钳制、role=separator
+[JsonView](src/components/ui/JsonView.tsx): 只读 JSON 查看块：label/tag + 等宽 pre 可滚动、序列化失败降级
+[DiffView](src/components/ui/DiffView.tsx): 行级 diff 渲染（红删/绿增/上下文），默认最多 300 行；diff 计算见 utils/diff.ts
+
 ### 精度敏感输入（货币/计量，Decimal 归一化，受控）
 
 [MoneyInput](src/components/ui/MoneyInput.tsx): 金额输入：聚焦草稿编辑、失焦/回车用 Decimal 归一化到 precision 位（默认 2）回写、非法字符过滤、allowNegative；基于 Input，forwardRef
@@ -60,8 +70,8 @@
 
 ## 图标
 
-[icons](src/icons.tsx): 33 个线性描边图标（stroke 1.4 / currentColor / 默认 16px，size prop 可调，均 aria-hidden；默认 inline-block + align-[-0.125em]，可直接与文案混排，Tailwind preflight 下不会被挤换行）：
-IconBoard、IconUsers、IconInbox、IconFeedback、IconMessage、IconChart、IconDeploy、IconPipeline、IconChat、IconPlus、IconX、IconSliders、IconDept、IconUser、IconSun、IconMoon、IconCheck、IconChevronLeft、IconChevronDown、IconCalendar、IconChevronRight、IconKey、IconLogout、IconMore、IconBell、IconDownload、IconSparkle、IconBook、IconClock、IconShield、IconInfo、IconAlertTriangle、IconMonitor
+[icons](src/icons.tsx): 35 个线性描边图标（stroke 1.4 / currentColor / 默认 16px，size prop 可调，均 aria-hidden；默认 inline-block + align-[-0.125em]，可直接与文案混排，Tailwind preflight 下不会被挤换行）：
+IconBoard、IconUsers、IconInbox、IconFeedback、IconMessage、IconChart、IconDeploy、IconPipeline、IconChat、IconPlus、IconX、IconSliders、IconDept、IconUser、IconSun、IconMoon、IconCheck、IconChevronLeft、IconChevronDown、IconCalendar、IconChevronRight、IconKey、IconLogout、IconMore、IconBell、IconDownload、IconSparkle、IconBook、IconClock、IconShield、IconInfo、IconAlertTriangle、IconMonitor、IconBrain、IconFileText
 
 ## 主题
 
@@ -71,6 +81,7 @@ IconBoard、IconUsers、IconInbox、IconFeedback、IconMessage、IconChart、Ico
 
 [日期工具](src/utils/date.ts): 本地时区纯函数——parseDateInput / buildMonthMatrix / todayInput / addDaysInput / presetRange 等；日期形状 'yyyy-MM-dd' / 'yyyy-MM-ddTHH:mm'
 [cn](src/cn.ts): 零依赖类名拼接。关键约定：无 tailwind-merge，同名工具类胜者由样式表顺序决定——组件变体必须完整类串查表（一次只取一条），消费方只许追加布局类（w-* / mt-* / flex-1 等）
+[diff](src/utils/diff.ts): 零依赖行级 diff 纯函数 `diffLines(a, b) → { lines, added, removed }`：LCS + 公共前后缀裁剪，删除行排在新增行之前
 
 ## 规约与接线（改组件前必读）
 

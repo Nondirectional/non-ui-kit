@@ -2,6 +2,31 @@
 
 本包遵循语义化版本；通过 git tag（`vX.Y.Z`）分发，不发 npm registry。
 
+## 0.4.0（2026-11-10）
+
+通用交互与版式：7 个新组件 + 2 个图标 + 1 个纯函数工具，全部纯增量无破坏性
+变更；落地自 wenjin 消费方（`src/renderer/src` 本地自研件反哺）。
+
+- `IconButton`：icon-only 按钮（`Button` 明确不承接的场景）——`aria-label`
+  必填、ghost/active/danger 三变体、sm/md 两尺寸、可选 `tooltip` 自动包
+  `Tooltip`、默认 `type="button"`
+- `NavItem`：导航行——active 态 accent soft + `aria-current="page"`、图标槽、
+  默认 `type="button"`
+- `Disclosure`：原生 `details/summary` 折叠面板——`summary` + `actions` 槽、
+  plain/card 变体、受控 `open`/`onOpenChange` 或非受控 `defaultOpen`
+- `ThemeToggle`：主题三态切换按钮（浅色→深色→跟随系统循环），基于
+  `useTheme` + `IconButton`，`labels` 可覆盖
+- `SplitPane`：可拖拽左右分栏——pointer capture + ←/→/Home/End 键盘调整、
+  ratio 钳制在 `[minRatio, maxRatio]`、`role="separator"` + aria 值
+- `JsonView`：只读 JSON 查看块——label/tag + 等宽 `pre` 可滚动、序列化失败
+  降级 `String(value)`
+- `DiffView` + `diffLines`：行级 diff 渲染（红删/绿增/上下文）与零依赖 LCS
+  纯函数（公共前后缀裁剪、del 在 add 前），默认最多渲染 300 行
+- 新增图标 `IconBrain`、`IconFileText`
+- 新增导出类型 `IconButtonVariant` / `IconButtonSize` / `NavItemProps` /
+  `DisclosureProps` / `ThemeToggleLabels` / `SplitPaneProps` / `JsonViewProps` /
+  `DiffViewProps` / `DiffLine` / `DiffResult`
+
 ## 0.3.0（2026-11-10）
 
 数据视图 + 精度敏感输入：8 个新组件，纯增量无破坏性变更；全部语义 token

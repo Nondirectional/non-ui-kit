@@ -12,6 +12,8 @@
 // 基础组件
 export { Button } from './components/ui/Button'
 export type { ButtonVariant, ButtonSize } from './components/ui/Button'
+export { IconButton } from './components/ui/IconButton'
+export type { IconButtonVariant, IconButtonSize } from './components/ui/IconButton'
 export { Input } from './components/ui/Input'
 export { Textarea } from './components/ui/Textarea'
 export { Select, SelectItem } from './components/ui/Select'
@@ -49,6 +51,20 @@ export { PageHeader } from './components/ui/PageHeader'
 export { FilterBar } from './components/ui/FilterBar'
 export type { FilterBarLabels } from './components/ui/FilterBar'
 
+// 通用交互与版式（0.4.0 起，自 wenjin 反哺）：导航行 / 折叠面板 / 主题切换 / 分栏 / JSON / diff
+export { NavItem } from './components/ui/NavItem'
+export type { NavItemProps } from './components/ui/NavItem'
+export { Disclosure } from './components/ui/Disclosure'
+export type { DisclosureProps } from './components/ui/Disclosure'
+export { ThemeToggle } from './components/ui/ThemeToggle'
+export type { ThemeToggleLabels } from './components/ui/ThemeToggle'
+export { SplitPane } from './components/ui/SplitPane'
+export type { SplitPaneProps } from './components/ui/SplitPane'
+export { JsonView } from './components/ui/JsonView'
+export type { JsonViewProps } from './components/ui/JsonView'
+export { DiffView, MAX_RENDER_LINES } from './components/ui/DiffView'
+export type { DiffViewProps } from './components/ui/DiffView'
+
 // 精度敏感输入（货币/计量）：Decimal 归一化，受控
 export { MoneyInput } from './components/ui/MoneyInput'
 export { QuantityInput } from './components/ui/QuantityInput'
@@ -59,7 +75,7 @@ export type { ConfirmOptions } from './components/ui/ConfirmProvider'
 export { ToastProvider, useToast } from './components/ui/ToastProvider'
 export type { ToastApi } from './components/ui/ToastProvider'
 
-// 图标（33 个线性描边图标，stroke 1.4 / currentColor）
+// 图标（35 个线性描边图标，stroke 1.4 / currentColor）
 export * from './icons'
 
 // 主题
@@ -86,6 +102,10 @@ export {
   presetRange,
 } from './utils/date'
 export type { YearMonthDay, MonthCell, DateTimeParts } from './utils/date'
+
+// 行级 diff 纯函数（零依赖 LCS）
+export { diffLines } from './utils/diff'
+export type { DiffLine, DiffResult } from './utils/diff'
 
 // 类名拼接
 export { cn } from './cn'

@@ -69,6 +69,13 @@ pnpm add @non/ui@github:Nondirectional/non-ui-kit#v0.1.0
 | 导出 | 说明 |
 |---|---|
 | `Button` | 全部文本按钮：5 variant × 2 size，`loading` 态；icon-only 按钮不走它 |
+| `IconButton` | icon-only 按钮：`aria-label` 必填、ghost/active/danger 三变体、sm/md 两尺寸、可选 `tooltip` |
+| `NavItem` | 导航行：active 态 `bg-accent-soft text-accent` + `aria-current="page"`、图标槽 |
+| `Disclosure` | 原生 details/summary 折叠面板：`summary` + `actions` 槽、plain/card 变体、受控/非受控 |
+| `ThemeToggle` | 主题三态切换按钮（浅色→深色→跟随系统循环），`labels` 可覆盖 |
+| `SplitPane` | 可拖拽左右分栏：pointer capture + 键盘调整、ratio 钳制、`role="separator"` |
+| `JsonView` | 只读 JSON 查看块：label/tag + 等宽 pre 可滚动、序列化失败降级 |
+| `DiffView` | 行级 diff 渲染（红删/绿增），默认最多 300 行；算法见 `diffLines` |
 | `Input` / `Textarea` | 原生 input / textarea 薄封装（forwardRef，className 只追加布局类） |
 | `Select` / `SelectItem` | Radix Select 封装（受控 value、`''`=未选、`width` full/auto、`searchable` 可过滤弹层） |
 | `MultiSelect` | Radix DropdownMenu 多选封装（`options` + `value: string[]`、预览截断、`searchable`） |
@@ -85,7 +92,7 @@ pnpm add @non/ui@github:Nondirectional/non-ui-kit#v0.1.0
 | `Badge` | 语义色胶囊徽章（5 变体 soft 底查表，`dot` 前置状态点） |
 | `Switch` | Radix Switch 薄封装（受控 `checked` + `onCheckedChange`，设置项开关） |
 | `useTheme(key?)` / `setTheme` | 主题三态（light/dark/system）读写 `localStorage[key]` + 切 `<html>.dark`；key 默认 `'theme'`，多应用同域时传独立 key |
-| `Icon*`（30 个） | 线性描边图标（stroke 1.4 / currentColor，16px 默认） |
+| `Icon*`（35 个） | 线性描边图标（stroke 1.4 / currentColor，16px 默认） |
 | `cn` | 零依赖类名拼接（无 tailwind-merge：同名工具类胜者由样式表顺序决定，消费者只许追加布局类） |
 | 日期工具 | `parseDateInput` / `buildMonthMatrix` / `todayInput` / `addDaysInput` / `presetRange` 等（本地时区纯函数） |
 
