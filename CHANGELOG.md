@@ -2,6 +2,36 @@
 
 本包遵循语义化版本；通过 git tag（`vX.Y.Z`）分发，不发 npm registry。
 
+## 0.3.0（2026-11-10）
+
+数据视图 + 精度敏感输入：8 个新组件，纯增量无破坏性变更；全部语义 token
+取色，明暗双主题零 `dark:` 分支；落地自 non-erp 消费方（`frontend/src/components`
+的 `erp/` + `ui-ext/` 存量件反哺）。
+
+- `DataTable`：泛型数据表格组装件（`Column<T>` 列配置 + `rowKey`）——骨架屏
+  loading + 空态 + 受控排序 + 分页，建在 `Table` / `Pagination` / `EmptyState`
+  之上；只组装不持有数据，排序重排与分页取数由消费方依据 `sort` /
+  `pagination.onChange` 完成
+- `Pagination`：分页条（受控 `page`/`pageSize`/`total` + `onChange(page,pageSize)`）
+  ——共 N 条 | 每页 `Select`（`width="auto"`）| 上一页 [5 页窗口] 下一页；切每页
+  条数自动回第 1 页、首/末页禁用对应方向、`aria-current="page"`；文案默认简体
+  中文，可经 `labels` 覆盖（i18n）
+- `EmptyState`：空态占位（图标 + 标题 + 描述 + 动作槽居中纵排），默认 `IconInbox`，
+  可注入 `icon`；`DataTable` 空表 fallback 复用
+- `PageHeader`：页面头版式（左标题 + 说明 / 右动作槽两端对齐、窄屏换行）
+- `FilterBar`：查询条件条（`<form>` 容器 + 重置/查询按钮），回车或点查询触发
+  `onSearch`、重置 `type=button` 不提交；文案默认中文，可经 `labels` 覆盖
+- `FormField`：表单字段包裹件（label[htmlFor] + 可选必填星号 + 控件 + 错误/提示）；
+  `error` 存在时取代 `hint`（`role=alert`）。与「label 由消费方组合」哲学一致，
+  是更高一层的成品
+- `MoneyInput` / `QuantityInput`：金额/数量输入——聚焦草稿编辑、失焦/回车用
+  `Decimal` 归一化到 `precision` 位小数回写（避免浮点误差）、非法字符过滤、
+  `allowNegative`；`QuantityInput` 是 `MoneyInput` 的计量精度预设（默认 4 位、
+  占位 `0.0000`、不允许负数）。`MoneyInput` 经 `forwardRef` 透传到 `Input`
+- 新增依赖 `decimal.js`：精度敏感输入专用
+- 新增导出类型 `Column` / `DataTablePagination` / `DataTableProps` /
+  `PaginationLabels` / `FilterBarLabels`
+
 ## 0.2.8（2026-11-10）
 
 修复：图标在 Tailwind preflight 消费方（svg 被 `display:block`）与混排

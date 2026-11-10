@@ -22,6 +22,7 @@
 [Checkbox](src/components/ui/Checkbox.tsx): Radix Checkbox 薄封装：受控 checked/onCheckedChange（含 indeterminate）；16px 方块选中 accent 实心 + accent-fg 勾；表单单选布尔字段
 [DatePicker](src/components/ui/DatePicker.tsx): 自建周一起始月历（Radix Popover 弹层），value 'yyyy-MM-dd'；同文件导出独立 CalendarPanel 与 WEEKDAY_LABELS；clearable / min / max
 [DateTimePicker](src/components/ui/DateTimePicker.tsx): 月历 + 时/分输入行，value 'yyyy-MM-ddTHH:mm'，缺省时刻 09:00
+[FormField](src/components/ui/FormField.tsx): 表单字段包裹件：label[htmlFor] + 可选必填星号 + 控件 + 错误/提示；error 存在时取代 hint 展示（role=alert）；把「label 由消费方组合」固化为成品
 
 ### 看板（0.2.0 起，数据看板场景）
 
@@ -30,6 +31,19 @@
 [Table](src/components/ui/Table.tsx): 原生语义表格套件（TableHeader / TableBody / TableRow / TableHead / TableCell）；受控表头排序 sort/onSortChange——同列点击翻转、新列默认降序、initialDirection 可改升序起始；th 带 aria-sort 与 chevron 方向指示；数据重排由消费方完成；表头基类默认 text-start（覆盖 th 浏览器默认 center），消费方追加 text-right 等对齐类时基类自动让位
 [Badge](src/components/ui/Badge.tsx): 语义色胶囊徽标：variant neutral/accent/success/warning/danger（soft 底查表）；dot 前置状态圆点（bg-current 随字色）；模型名/状态标记
 [Switch](src/components/ui/Switch.tsx): Radix Switch 薄封装：受控 checked/onCheckedChange；36×20 轨道选中 accent 实心；设置项开关
+
+### 数据视图（0.3.0 起，列表页刚需件：建在 Table/Badge 之上的组装层）
+
+[DataTable](src/components/ui/DataTable.tsx): 泛型数据表格组装件（Column<T> 列配置含 key/title/width/align/sortable/render）：骨架屏 loading + 空态 + 受控排序 + 分页，建在 Table/Pagination/EmptyState 之上；只组装不持有数据，排序重排/分页取数由消费方依据 sort/pagination.onChange 完成
+[Pagination](src/components/ui/Pagination.tsx): 分页条（受控 page/pageSize/total + onChange(page,pageSize)）：共 N 条 | 每页 Select | 上一页 [窗口页码] 下一页；切每页条数自动回第 1 页、首页/末页禁用、aria-current=page；文案默认中文可经 labels 覆盖
+[EmptyState](src/components/ui/EmptyState.tsx): 空态占位（图标 + 标题 + 描述 + 动作槽居中纵排）：默认 IconInbox，可注入 icon；列表/表格无数据时用
+[PageHeader](src/components/ui/PageHeader.tsx): 页面头版式（左标题+说明 / 右动作槽两端对齐、窄屏换行）：每个业务页顶部统一骨架
+[FilterBar](src/components/ui/FilterBar.tsx): 查询条件条（<form> 容器 + 重置/查询按钮）：回车或点查询触发 onSearch、重置 type=button 不提交；文案默认中文可经 labels 覆盖
+
+### 精度敏感输入（货币/计量，Decimal 归一化，受控）
+
+[MoneyInput](src/components/ui/MoneyInput.tsx): 金额输入：聚焦草稿编辑、失焦/回车用 Decimal 归一化到 precision 位（默认 2）回写、非法字符过滤、allowNegative；基于 Input，forwardRef
+[QuantityInput](src/components/ui/QuantityInput.tsx): 数量输入：MoneyInput 的计量精度预设（默认 4 位小数、占位 0.0000、不允许负数），复用同一归一化逻辑
 
 ### 反馈与浮层
 
