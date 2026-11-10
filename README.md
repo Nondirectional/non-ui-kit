@@ -77,6 +77,7 @@ pnpm add @non/ui@github:Nondirectional/non-ui-kit#v0.1.0
 | `JsonView` | 只读 JSON 查看块：label/tag + 等宽 pre 可滚动、序列化失败降级 |
 | `DiffView` | 行级 diff 渲染（红删/绿增），默认最多 300 行；算法见 `diffLines` |
 | `Input` / `Textarea` | 原生 input / textarea 薄封装（forwardRef，className 只追加布局类） |
+| `InlineCode` | 行内代码 chip（soft 底 + 等宽字体 + 紧凑圆角），用于提示文案中的命令/键名 |
 | `Select` / `SelectItem` | Radix Select 封装（受控 value、`''`=未选、`width` full/auto、`searchable` 可过滤弹层） |
 | `MultiSelect` | Radix DropdownMenu 多选封装（`options` + `value: string[]`、预览截断、`searchable`） |
 | `AppDialog` | 统一对话框壳（overlay + 面板 + 标题行 + 关闭钮 + footer 槽位） |
@@ -92,6 +93,7 @@ pnpm add @non/ui@github:Nondirectional/non-ui-kit#v0.1.0
 | `Badge` | 语义色胶囊徽章（5 变体 soft 底查表，`dot` 前置状态点） |
 | `Switch` | Radix Switch 薄封装（受控 `checked` + `onCheckedChange`，设置项开关） |
 | `useTheme(key?)` / `setTheme` | 主题三态（light/dark/system）读写 `localStorage[key]` + 切 `<html>.dark`；key 默认 `'theme'`，多应用同域时传独立 key |
+| `applyStoredTheme(key?)` | 零依赖首屏防白闪函数；从 `@non/ui/theme/preload` 子路径引入，供 index.html 早期脚本调用（不拉 React） |
 | `Icon*`（35 个） | 线性描边图标（stroke 1.4 / currentColor，16px 默认） |
 | `cn` | 零依赖类名拼接（无 tailwind-merge：同名工具类胜者由样式表顺序决定，消费者只许追加布局类） |
 | 日期工具 | `parseDateInput` / `buildMonthMatrix` / `todayInput` / `addDaysInput` / `presetRange` 等（本地时区纯函数） |

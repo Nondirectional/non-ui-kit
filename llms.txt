@@ -16,6 +16,7 @@
 
 [Button](src/components/ui/Button.tsx): 全部文本按钮，5 variant × 2 size 完整类串查表；loading 态内联 spinner；icon-only 按钮不走它
 [Input](src/components/ui/Input.tsx) / [Textarea](src/components/ui/Textarea.tsx): 原生 input/textarea 薄封装，forwardRef，className 只追加布局类
+[InlineCode](src/components/ui/InlineCode.tsx): 行内代码 chip（soft 底 + 等宽字体 + 紧凑圆角）：提示文案里的命令/键名/占位符；代码块高亮不走它
 [Select](src/components/ui/Select.tsx): Radix Select 封装（含 SelectItem）：受控 value、''=未选、width full/auto、searchable 开启 Popover + 自研可过滤列表（该模式 SelectItem children 须纯文本）
 [MultiSelect](src/components/ui/MultiSelect.tsx): Radix DropdownMenu 多选：options + value: string[]、预览截断、searchable
 [RadioGroup](src/components/ui/RadioGroup.tsx) / RadioGroupItem: Radix RadioGroup 封装：受控 value + onValueChange（点击已选项不触发）、16px 圆圈选中 accent 圆点、默认纵向堆叠
@@ -76,6 +77,7 @@ IconBoard、IconUsers、IconInbox、IconFeedback、IconMessage、IconChart、Ico
 ## 主题
 
 [useTheme](src/theme/useTheme.ts): useTheme(key?) / setTheme 三态（light/dark/system）读写 localStorage[key]（默认 'theme'，多应用同域传独立 key）并切换 html 的 .dark 类
+[applyStoredTheme](src/theme/applyStoredTheme.ts): 零依赖首屏防白闪函数 applyStoredTheme(key?)：在 bundle 前按 localStorage 给 html 挂 .dark；从子路径 `@non/ui/theme/preload` 引入，避免拉起 React 运行时
 
 ## 工具函数
 

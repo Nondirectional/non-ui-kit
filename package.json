@@ -1,11 +1,12 @@
 {
   "name": "@non/ui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "通用 React UI 基础件：语义令牌 + 薄封装组件（源码直出，消费方为 Vite）",
   "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./theme/preload": "./src/theme/applyStoredTheme.ts",
     "./tokens.css": "./src/tokens.css",
     "./llms.txt": "./llms.txt"
   },

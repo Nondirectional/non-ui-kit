@@ -16,6 +16,8 @@ export { IconButton } from './components/ui/IconButton'
 export type { IconButtonVariant, IconButtonSize } from './components/ui/IconButton'
 export { Input } from './components/ui/Input'
 export { Textarea } from './components/ui/Textarea'
+export { InlineCode } from './components/ui/InlineCode'
+export type { InlineCodeProps } from './components/ui/InlineCode'
 export { Select, SelectItem } from './components/ui/Select'
 export { MultiSelect } from './components/ui/MultiSelect'
 export type { MultiSelectOption } from './components/ui/MultiSelect'
@@ -85,6 +87,7 @@ export {
   DEFAULT_THEME_STORAGE_KEY,
   type ThemeSetting,
 } from './theme/useTheme'
+export { applyStoredTheme } from './theme/applyStoredTheme'
 
 // 日期纯函数工具（本地时区，形状 'yyyy-MM-dd' / 'yyyy-MM-ddTHH:mm'）
 export {
