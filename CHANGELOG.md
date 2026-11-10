@@ -2,6 +2,24 @@
 
 本包遵循语义化版本；通过 git tag（`vX.Y.Z`）分发，不发 npm registry。
 
+## 0.2.8（2026-11-10）
+
+修复：图标在 Tailwind preflight 消费方（svg 被 `display:block`）与混排
+文案不在同一行（如 `Button` 内 `<IconPlus/>新建单位` 被挤成两行）。
+
+- `icon()` 工厂给全部图标默认 `inline-block align-[-0.125em]`（同
+  `Dot.tsx` 的放置上下文防御约定），调用方 `className` 照常合并追加；
+  flex 容器内不受影响
+
+## 0.2.7（2026-11-05）
+
+修复：`TableHead` 表头居中而 `TableCell` 内容左对齐的不一致。
+
+- `TableHead` 基类显式 `text-start`——`th` 的浏览器 UA 默认是
+  `text-align: center`（与 `td` 不同），不显式覆盖则表头居中。消费方
+  追加 `text-right` 等对齐类时基类经 `TEXT_ALIGN_RE` 守卫让位（本库
+  cn 无 tailwind-merge，元素上须只有一条对齐类），右对齐列照常可用
+
 ## 0.2.6（2026-11-05）
 
 日期下限场景增量：1 个能力扩展，纯增量无破坏性变更。

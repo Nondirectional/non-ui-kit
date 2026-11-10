@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react'
+import { cn } from './cn'
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   size?: number
@@ -9,7 +10,7 @@ interface IconProps extends SVGProps<SVGSVGElement> {
  * 与 ui-theme.md「Component Conventions」一致。
  */
 function icon(path: IconProps['children']) {
-  return function Icon({ size = 16, ...rest }: IconProps) {
+  return function Icon({ size = 16, className, ...rest }: IconProps) {
     return (
       <svg
         width={size}
@@ -21,6 +22,10 @@ function icon(path: IconProps['children']) {
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
+        // inline-block：不依赖放置上下文（同 Dot.tsx 约定）。Tailwind preflight 把
+        // svg 设为 display:block，块级图标会把按钮里混排的文案挤到下一行；
+        // align-[-0.125em] 让基线对齐的图标与文字光学居中。flex 容器内无影响。
+        className={cn('inline-block align-[-0.125em]', className)}
         {...rest}
       >
         {path}
