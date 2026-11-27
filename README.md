@@ -64,6 +64,23 @@ pnpm add @non/ui@github:Nondirectional/non-ui-kit#v0.1.0
 主题防白闪（FOUC）脚本见 `template/index.html`：在 bundle 加载前按
 `localStorage['theme']` 给 `<html>` 挂 `.dark` 类。
 
+### 可选第三处（使用 `Markdown` 时）
+
+`Markdown` 的排版样式不随 JS 走，需额外引入 CSS 子路径（顺序在 `tokens.css` 之后、
+highlight.js 主题之前），并自引一个 highlight.js 主题：
+
+```css
+@import 'tailwindcss';
+@import '@non/ui/tokens.css';
+@import '@non/ui/markdown.css';                 /* Markdown 正文排版 + 流式光标 */
+@import 'highlight.js/styles/github-dark.css';  /* highlight.js 主题，任选其一 */
+@source '../node_modules/@non/ui/src';
+```
+
+Vite 消费方另需把 `react-markdown` / `remark-gfm` / `rehype-highlight` 加入
+`optimizeDeps.include` 与 `resolve.dedupe`（`react-markdown` 的 peer 是 React，漏 dedupe
+会从 kit 的 pnpm store 解析并内联第二份 React → 白屏）。
+
 ## 组件清单
 
 | 导出 | 说明 |
@@ -76,6 +93,10 @@ pnpm add @non/ui@github:Nondirectional/non-ui-kit#v0.1.0
 | `SplitPane` | 可拖拽左右分栏：pointer capture + 键盘调整、ratio 钳制、`role="separator"` |
 | `JsonView` | 只读 JSON 查看块：label/tag + 等宽 pre 可滚动、序列化失败降级 |
 | `DiffView` | 行级 diff 渲染（红删/绿增），默认最多 300 行；算法见 `diffLines` |
+| `Markdown` | Markdown 渲染（GFM + 代码高亮 + `streaming` 光标）；样式需 `@import '@non/ui/markdown.css'` |
+| `ChatComposer` | 聊天输入件（受控 textarea + 发送/停止按钮，Enter 提交 / Shift+Enter 换行 / IME 不提交） |
+| `useStickToBottom` / `isNearBottom` | 消息列表跟随滚动 hook（距底 < threshold 跟随，`stick()` 强制贴底） |
+| `createChatStreamReducer` | 聊天流式状态机纯 reducer（delta 进 pending，50ms flush 调度由消费方持有） |
 | `Input` / `Textarea` | 原生 input / textarea 薄封装（forwardRef，className 只追加布局类） |
 | `InlineCode` | 行内代码 chip（soft 底 + 等宽字体 + 紧凑圆角），用于提示文案中的命令/键名 |
 | `Select` / `SelectItem` | Radix Select 封装（受控 value、`''`=未选、`width` full/auto、`searchable` 可过滤弹层） |

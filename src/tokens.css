@@ -36,6 +36,9 @@
   --accent: #863bff;
   --accent-fg: #ffffff;
   --accent-soft: rgba(134, 59, 255, 0.1);
+  /* Markdown 代码块固定暗底（github-dark）：亮/暗同值，避免两套 highlight 主题互相覆盖 */
+  --code-bg: #0d1117;
+  --code-fg: #c9d1d9;
   --danger: #e7000b;
   --danger-fg: #ffffff;
   --danger-soft: rgba(231, 0, 11, 0.1);
@@ -60,6 +63,8 @@
   --accent: #a06fff;
   --accent-fg: #1a1030;
   --accent-soft: rgba(160, 111, 255, 0.16);
+  --code-bg: #0d1117;
+  --code-fg: #c9d1d9;
   --danger: #e5655e;
   --danger-fg: #ffffff;
   --danger-soft: rgba(229, 101, 94, 0.14);
@@ -87,6 +92,8 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-code-bg: var(--code-bg);
+  --color-code-fg: var(--code-fg);
   --color-danger: var(--danger);
   --color-danger-fg: var(--danger-fg);
   --color-danger-soft: var(--danger-soft);

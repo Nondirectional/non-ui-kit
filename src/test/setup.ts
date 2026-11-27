@@ -17,6 +17,10 @@ if (!HTMLElement.prototype.releasePointerCapture) {
 if (!Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = () => {}
 }
+// jsdom 没有 Element.scrollTo（0.6.0 起 hooks/useStickToBottom 用它把容器自身滚到底）
+if (!Element.prototype.scrollTo) {
+  Element.prototype.scrollTo = () => {}
+}
 
 /*
  * jsdom 同样没有 window.matchMedia（08-20-mobile-h5 批 3 起 utils/useIsDesktop

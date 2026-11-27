@@ -2,6 +2,25 @@
 
 本包遵循语义化版本；通过 git tag（`vX.Y.Z`）分发，不发 npm registry。
 
+## 0.6.0（2026-11-27）
+
+聊天 UI 通用件反哺：从 zhiyu 聊天界面抽出 4 件与业务无关的通用件，纯增量无破坏性
+变更；全部语义 token 取色，明暗双主题零 `dark:` 分支。
+
+- `Markdown`：Markdown 渲染件（GFM + rehype-highlight 代码高亮 + `streaming` 光标），
+  memo 包裹，流式期间只有正在流的消息重解析；排版样式经新子路径
+  `@non/ui/markdown.css` 分发，highlight.js 主题 CSS 由消费方自引
+- `ChatComposer`：聊天输入件（受控 textarea + 发送/停止按钮 + 可选 hint 行）——
+  Enter 提交 trim 后文本、Shift+Enter 换行、IME 合成中与空串不触发；busy 时
+  「停止」替换「发送」且 Enter 不触发；`labels` 覆盖文案
+- `useStickToBottom` / `isNearBottom`：消息列表跟随滚动 hook（距底 < threshold
+  跟随、向上滚暂停、`stick()` 强制恢复）与阈值纯函数，状态全 ref 不触发重渲染
+- `createChatStreamReducer`：聊天流式状态机纯 reducer（`reduce` / `flushDue` /
+  `finalize`）——按 conversationId 分桶、delta 只进 pending、tool 按 toolCallId
+  合并、done / error 终态化；零 React 零订阅，50ms 调度由消费方持有
+- 新增子路径 `@non/ui/markdown.css`：`.markdown-body` 排版 + `.streaming-cursor`
+- 新增令牌 `--code-bg` / `--code-fg`（`:root` 与 `.dark` 同值，代码块固定暗底）
+
 ## 0.5.0（2026-11-10）
 
 回迁配套：补齐「应回迁 / 统一到 Kit」所需的两件小件，纯增量无破坏性变更。

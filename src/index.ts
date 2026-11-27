@@ -67,6 +67,22 @@ export type { JsonViewProps } from './components/ui/JsonView'
 export { DiffView, MAX_RENDER_LINES } from './components/ui/DiffView'
 export type { DiffViewProps } from './components/ui/DiffView'
 
+// 聊天流式状态机（0.6.0 起，自 zhiyu 反哺）：纯 reducer，消费方自接 store 与 50ms 调度
+export { createChatStreamReducer } from './chat/streamReducer'
+export type { ToolInvocation, ChatStreamEvent, ChatStreamState, ChatStreamMap } from './chat/streamReducer'
+
+// 聊天 Markdown 渲染（0.6.0 起，自 zhiyu 反哺）
+export { Markdown } from './components/ui/Markdown'
+export type { MarkdownProps } from './components/ui/Markdown'
+
+// 聊天输入件（0.6.0 起，自 zhiyu 反哺）：受控，流式对话场景
+export { ChatComposer } from './components/ui/ChatComposer'
+export type { ChatComposerProps, ChatComposerLabels } from './components/ui/ChatComposer'
+
+// 聊天通用件（0.6.0 起，自 zhiyu 反哺）：跟随滚动 hook
+export { useStickToBottom, isNearBottom } from './hooks/useStickToBottom'
+export type { UseStickToBottomOptions, StickToBottomApi } from './hooks/useStickToBottom'
+
 // 精度敏感输入（货币/计量）：Decimal 归一化，受控
 export { MoneyInput } from './components/ui/MoneyInput'
 export { QuantityInput } from './components/ui/QuantityInput'
