@@ -52,10 +52,12 @@ describe('ChatComposer 聊天输入件', () => {
     expect(screen.getByRole('button', { name: '发送' })).toBeDisabled()
   })
 
-  it('busy 时 Enter 不触发提交', () => {
-    const { onSubmit } = renderComposer({ busy: true })
+  it('busy 时 Enter 仍触发提交（排队 / 命令语义由消费方决定），按钮为「停止」', () => {
+    const { onSubmit } = renderComposer({ busy: true, value: '/remember x' })
     fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter' })
-    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onSubmit).toHaveBeenCalledWith('/remember x')
+    expect(screen.queryByRole('button', { name: '发送' })).toBeNull()
+    expect(screen.getByRole('button', { name: '停止' })).toBeEnabled()
   })
 
   it('busy 时显示「停止」替代「发送」，点击调 onStop', () => {

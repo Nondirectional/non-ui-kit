@@ -17,6 +17,7 @@ export interface ChatComposerProps {
   /** Enter 提交；收到 trim 后文本，空串不触发 */
   onSubmit: (text: string) => void
   /** true 时显示「停止」替代「发送」 */
+  /** true 时显示「停止」替代「发送」；不拦截 Enter（流式中提交的语义由消费方在 onSubmit 决定） */
   busy?: boolean
   /** busy 时点击「停止」 */
   onStop?: () => void
@@ -38,7 +39,8 @@ const DEFAULT_LABELS: ChatComposerLabels = {
 
 /**
  * 聊天输入件：受控 textarea（dense 单行起步，超出滚动）+ 发送/停止按钮 + 可选提示行。
- * Enter 提交、Shift+Enter 换行、IME 合成中不提交；busy || disabled 时 Enter 不触发。
+ * Enter 提交、Shift+Enter 换行、IME 合成中不提交；disabled 时 Enter 不触发；busy 只换按钮
+ * 不拦截 Enter（排队发送还是执行命令由消费方在 onSubmit 里决定）。
  * 组件不持有文本，value / onValueChange 全由消费方控制。
  */
 export const ChatComposer: FC<ChatComposerProps> = function ChatComposer({
@@ -63,7 +65,7 @@ export const ChatComposer: FC<ChatComposerProps> = function ChatComposer({
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
     event.preventDefault()
-    if (busy || disabled) return
+    if (disabled) return
     submit()
   }
 
