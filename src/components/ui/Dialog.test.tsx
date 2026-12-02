@@ -54,10 +54,23 @@ describe('AppDialog 宽度档', () => {
     expect(screen.getByRole('dialog')).toHaveClass('max-w-md')
   })
 
-  it('lg 档：max-w-lg 不残留 max-w-md', () => {
+  it('sm/md/lg 档：w 为 calc(100%-2rem) 且各自封顶，不残留其他档的 max-w', () => {
     renderDialog({ width: 'lg' })
     const panel = screen.getByRole('dialog')
+    expect(panel).toHaveClass('w-[calc(100%-2rem)]')
+    expect(panel).not.toHaveClass('w-[80vw]')
     expect(panel).toHaveClass('max-w-lg')
     expect(panel).not.toHaveClass('max-w-md')
+  })
+
+  it('xl 档：w-[80vw] 封顶 1440px，不残留 calc 宽与 md/lg 封顶类', () => {
+    renderDialog({ width: 'xl' })
+    const panel = screen.getByRole('dialog')
+    expect(panel).toHaveClass('w-[80vw]')
+    expect(panel).toHaveClass('max-w-[1440px]')
+    // 基类不再带 w：否则同前缀类与 w-[80vw] 的胜者由样式表顺序决定（实测 calc 会赢）
+    expect(panel).not.toHaveClass('w-[calc(100%-2rem)]')
+    expect(panel).not.toHaveClass('max-w-md')
+    expect(panel).not.toHaveClass('max-w-lg')
   })
 })
