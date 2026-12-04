@@ -265,6 +265,14 @@ export const IconBrain = icon(
   </>,
 )
 
+/** ChatComposer 发送：向上箭头 */
+export const IconArrowUp = icon(<path d="M8 12.5V3.5M4 7.5l4-4 4 4" />)
+
+/** ChatComposer 停止：实心方块 */
+export const IconStop = icon(
+  <rect x="4.5" y="4.5" width="7" height="7" rx="1" fill="currentColor" stroke="none" />,
+)
+
 /** 文档/笔记语义（file-text）：0.4.0 自 wenjin 反哺 */
 export const IconFileText = icon(
   <>

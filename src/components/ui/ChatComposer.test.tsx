@@ -68,12 +68,16 @@ describe('ChatComposer 聊天输入件', () => {
     expect(onStop).toHaveBeenCalledTimes(1)
   })
 
-  it('labels 覆盖默认文案', () => {
+  it('labels 覆盖默认文案；按钮为 icon-only（aria-label 提供名称、无文字节点）', () => {
     renderComposer({ labels: { send: 'Send' } })
-    expect(screen.getByRole('button', { name: 'Send' })).toBeInTheDocument()
+    const send = screen.getByRole('button', { name: 'Send' })
+    expect(send).toBeInTheDocument()
+    expect(send).toHaveTextContent('')
 
     renderComposer({ busy: true, labels: { stop: 'Stop' } })
-    expect(screen.getByRole('button', { name: 'Stop' })).toBeInTheDocument()
+    const stop = screen.getByRole('button', { name: 'Stop' })
+    expect(stop).toBeInTheDocument()
+    expect(stop).toHaveTextContent('')
   })
 
   it('hint 渲染在输入框下方', () => {
@@ -98,7 +102,50 @@ describe('ChatComposer 聊天输入件', () => {
 
   it('textareaProps.className 与内置布局类合并', () => {
     renderComposer({ textareaProps: { className: 'font-mono' } })
-    expect(screen.getByRole('textbox')).toHaveClass('min-h-11', 'max-h-48', 'flex-1', 'font-mono')
+    const textarea = screen.getByRole('textbox')
+    expect(textarea).toHaveClass('field-sizing-content', 'min-h-[90px]', 'max-h-[150px]', 'font-mono')
+    expect(textarea).not.toHaveClass('flex-1', 'min-h-11', 'max-h-48')
+  })
+
+  it('默认 rows=2（minRows 默认 2）', () => {
+    renderComposer()
+    expect(screen.getByRole('textbox')).toHaveAttribute('rows', '2')
+  })
+
+  it('minRows/maxRows 换档：类名与 rows 随 props 变化', () => {
+    renderComposer({ minRows: 3, maxRows: 7 })
+    const textarea = screen.getByRole('textbox')
+    expect(textarea).toHaveAttribute('rows', '3')
+    expect(textarea).toHaveClass('min-h-[110px]', 'max-h-[190px]')
+    expect(textarea).not.toHaveClass('min-h-[90px]', 'max-h-[150px]')
+  })
+
+  it('越界行数走内联 style：minRows=20 → minHeight 450px，无 min-h-[ 类', () => {
+    renderComposer({ minRows: 20 })
+    const textarea = screen.getByRole('textbox')
+    expect(textarea.style.minHeight).toBe('450px')
+    expect(textarea.className).not.toMatch(/min-h-\[/)
+  })
+
+  it('结构：发送按钮与 textarea 同属 relative 容器，按钮 absolute 右下、内含 aria-hidden 图标', () => {
+    renderComposer()
+    const textarea = screen.getByRole('textbox')
+    const button = screen.getByRole('button', { name: '发送' })
+    expect(button.parentElement).toBe(textarea.parentElement)
+    expect(textarea.parentElement).toHaveClass('relative')
+    expect(button).toHaveClass('absolute', 'bottom-2', 'right-2', 'rounded-full')
+    const svg = button.querySelector('svg')
+    expect(svg).not.toBeNull()
+    expect(svg).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('busy 按钮为「停止」icon-only：aria-label 名称、内含实心方块（rect）、无文字', () => {
+    renderComposer({ busy: true })
+    const button = screen.getByRole('button', { name: '停止' })
+    expect(button).toHaveTextContent('')
+    expect(button.querySelector('rect')).not.toBeNull()
+    expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.queryByRole('button', { name: '发送' })).toBeNull()
   })
 
   it('不设默认 aria-label（由消费方经 textareaProps 提供）', () => {
