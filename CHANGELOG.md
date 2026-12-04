@@ -8,7 +8,7 @@ ChatComposer 布局改版：发送/停止按钮从框外文字按钮嵌入输入
 
 - 布局变化：按钮从「框外右侧文字按钮（`flex items-start gap-2`）」改为「输入框内部右下角圆形图标按钮」——↑ 箭头 = 发送、■ 方块 = 停止，无可见文字；aria-label 仍为 `labels.send` / `labels.stop`（默认「发送」/「停止」），读屏与 `getByRole('button', { name })` 查询不受影响
 - 新增 `minRows` / `maxRows` props（默认 2 / 5）：高度经 `field-sizing: content` 随内容自适应，`minRows` 起步、超过 `maxRows` 后内部滚动；1–12 行档位查表（`min-h-[…]` / `max-h-[…]` 类字面量），越界走内联 `style` 像素（公式 `px = 20×行数 + 50`，行高以 dense text-sm 20px 为准）
-- 自适应依赖 `field-sizing: content`（Chromium 123+）；消费方均为 Electron（Chromium ≥ 123），旧浏览器回退为固定 min/max 高度
+- 自适应依赖 `field-sizing: content`（Chromium 123+）；消费方均为 Electron（Chromium ≥ 123）；不支持的旧浏览器回退为 `rows`（minRows 行）的固定 `min-h` 高度 + 内部滚动，不会自动长高
 - `labels.send` / `labels.stop` 语义变化：从按钮可见文案变为按钮的无障碍名称（aria-label）
 - `textareaProps.className` 覆盖内置 `min-h-*` / `max-h-*` 不保证生效（本包无 tailwind-merge，同前缀胜者由样式表顺序决定）；要改输入框高度请传 `minRows` / `maxRows`
 - 兼容性：props 全部向后兼容，zhiyu / nontica 现有调用无需改动；视觉上聊天框变为「2 行起、按钮框内」，消费方升级即生效
