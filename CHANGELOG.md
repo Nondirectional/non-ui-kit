@@ -2,6 +2,20 @@
 
 本包遵循语义化版本；通过 git tag（`vX.Y.Z`）分发，不发 npm registry。
 
+## 0.7.1（2026-12-04）
+
+修复：`Button` 在 flex 行内被压缩、CJK 文案断成两行（如「选择目录…」）。
+
+- `Button` 基类补齐 `inline-flex items-center justify-center shrink-0 whitespace-nowrap`
+  （与 `IconButton` 既定做法对齐）——作为 flex item 不再被压缩到比文案窄，
+  中文等 CJK 文案不再断成两行；`justify-center` 保持与原生按钮文字居中一致，
+  调用方传 `w-full` 不受影响
+- `shrink-0` 与 `whitespace-nowrap` 必须成对：只 nowrap 不 shrink-0，按钮被压扁、
+  文字溢出边框；只 shrink-0 不 nowrap，文案仍可断行
+- loading spinner 对齐改造：按钮基类加 `gap-1.5`，spinner 去掉手工维护的
+  `mr-1.5` 与 `align-[-2px]`，视觉结果不变（spinner 在文案左侧、垂直居中）
+- 兼容性：无 API 变化，消费方无需改动；唯一可见差异是按钮文案不再换行 / 被压扁
+
 ## 0.7.0（2026-12-02）
 
 对话框宽度档增量：纯新增、无破坏性变更。

@@ -53,6 +53,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       className={cn(
         VARIANT_CLASSES[variant][size],
+        // 基类行为类：shrink-0 与 whitespace-nowrap 必须成对——只 nowrap 不 shrink-0，
+        // flex 行内空间不足时按钮仍被压缩（flex-shrink 默认 1）、文字溢出边框；
+        // 只 shrink-0 不 nowrap，CJK 文案仍可在任意字符间断行。inline-flex + 居中
+        // 保持与原生按钮观感一致；gap-1.5 供 loading spinner 与文案对齐。
+        'inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap',
         // 移动端主操作触控下限 44px（AC4）；sm 是行内紧凑操作，不放大
         size === 'md' && 'max-md:min-h-11',
         className,
@@ -63,7 +68,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         <span
           aria-hidden
           className={cn(
-            'mr-1.5 inline-block animate-spin rounded-full border-2 border-fg-subtle border-t-transparent align-[-2px]',
+            'inline-block animate-spin rounded-full border-2 border-fg-subtle border-t-transparent',
             size === 'sm' ? 'size-3' : 'size-3.5',
           )}
         />

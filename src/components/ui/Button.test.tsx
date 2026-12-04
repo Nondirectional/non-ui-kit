@@ -100,3 +100,42 @@ describe('Button 移动端触控下限（08-20-mobile-h5-core-pages）', () => {
     expect(btn).not.toHaveClass('max-md:min-h-11')
   })
 })
+
+describe('Button 不收缩 / 不断行（12-04-button-nowrap-shrink-0）', () => {
+  const VARIANTS = ['primary', 'secondary', 'ghost', 'danger-text', 'danger-solid'] as const
+  const SIZES = ['sm', 'md'] as const
+
+  it('全部变体 × 尺寸都带 inline-flex 居中 + shrink-0 + whitespace-nowrap', () => {
+    for (const variant of VARIANTS) {
+      for (const size of SIZES) {
+        const { getByRole, unmount } = render(<Button variant={variant} size={size}>选择目录…</Button>)
+        const btn = getByRole('button')
+        expect(btn).toHaveClass(
+          'inline-flex',
+          'items-center',
+          'justify-center',
+          'shrink-0',
+          'whitespace-nowrap',
+        )
+        unmount()
+      }
+    }
+  })
+
+  it('loading：按钮带 gap-1.5，spinner 不再带 mr-1.5 / align-[-2px]，仍 animate-spin', () => {
+    const { getByRole } = render(<Button loading>保存</Button>)
+    const btn = getByRole('button')
+    expect(btn).toHaveClass('gap-1.5')
+    const spinner = btn.querySelector('span[aria-hidden="true"]')
+    expect(spinner).toBeInTheDocument()
+    expect(spinner).toHaveClass('animate-spin')
+    expect(spinner).not.toHaveClass('mr-1.5')
+    expect(spinner!.className).not.toContain('align-[-2px]')
+  })
+
+  it('调用方 className 仍可追加（w-full）且不丢基类', () => {
+    const { getByRole } = render(<Button className="w-full">保存</Button>)
+    const btn = getByRole('button')
+    expect(btn).toHaveClass('w-full', 'whitespace-nowrap')
+  })
+})
